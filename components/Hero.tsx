@@ -1,3 +1,6 @@
+import { company } from "@/data/company";
+import { iphoneSeries } from "@/data/iphoneModels";
+
 export default function Hero() {
   return (
     <section className="bg-gray-50 px-4 py-16 text-center">
@@ -20,16 +23,26 @@ export default function Hero() {
         <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
           iPhone service prislista
         </h1>
-        <p className="mt-3 text-gray-600">
-          Du kan se reparationspriser nedan.
-        </p>
+        <p className="mt-3 text-gray-600">Du kan se reparationspriser nedan.</p>
         <p className="mt-1 text-gray-600">
           Om du behöver hjälp är du välkommen att kontakta oss på{" "}
-          <a href="tel:010-1234567" className="font-semibold text-[var(--brand)]">
-            010-123 45 67
+          <a href={company.phoneHref} className="font-semibold text-[var(--brand)]">
+            {company.phoneDisplay}
           </a>
           .
         </p>
+
+        <nav className="mt-8 flex flex-wrap justify-center gap-2">
+          {iphoneSeries.map((series) => (
+            <a
+              key={series.id}
+              href={`#${series.id}`}
+              className="rounded-full border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:border-[var(--brand)] hover:text-[var(--brand)]"
+            >
+              {series.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </section>
   );

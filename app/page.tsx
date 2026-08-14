@@ -1,6 +1,8 @@
 import Hero from "@/components/Hero";
 import PriceTable from "@/components/PriceTable";
 import QualityTiers from "@/components/QualityTiers";
+import TrustSection from "@/components/TrustSection";
+import ContactForm from "@/components/ContactForm";
 import { iphoneSeries } from "@/data/iphoneModels";
 
 export default function Home() {
@@ -25,6 +27,8 @@ export default function Home() {
         ))}
       </div>
       <QualityTiers />
+      <TrustSection />
+      <ContactForm />
     </main>
   );
 }

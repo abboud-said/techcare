@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { company } from "@/data/company";
 
 const repairCategories = [
   {
@@ -80,16 +81,16 @@ export default function Header() {
             )}
           </div>
 
-          <Link href="/kontakt" className="text-sm font-medium text-gray-700 hover:text-[var(--brand)]">
+          <Link href="/#kontakt" className="text-sm font-medium text-gray-700 hover:text-[var(--brand)]">
             Kontakt
           </Link>
         </nav>
 
         <a
-          href="tel:010-1234567"
+          href={company.phoneHref}
           className="hidden rounded-md bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-dark)] md:inline-block"
         >
-          010-123 45 67
+          {company.phoneDisplay}
         </a>
 
         <button
@@ -108,14 +109,14 @@ export default function Header() {
           <Link href="/" className="text-sm font-medium text-gray-700">
             Hem
           </Link>
-          <Link href="/reparationer/apple-service/iphone" className="text-sm font-medium text-gray-700">
+          <Link href="/#iphone-17-serien" className="text-sm font-medium text-gray-700">
             Reparationer
           </Link>
-          <Link href="/kontakt" className="text-sm font-medium text-gray-700">
+          <Link href="/#kontakt" className="text-sm font-medium text-gray-700">
             Kontakt
           </Link>
-          <a href="tel:010-1234567" className="text-sm font-semibold text-[var(--brand)]">
-            010-123 45 67
+          <a href={company.phoneHref} className="text-sm font-semibold text-[var(--brand)]">
+            {company.phoneDisplay}
           </a>
         </div>
       )}

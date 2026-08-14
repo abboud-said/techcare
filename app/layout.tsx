@@ -15,8 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TechCare — Reparationer av mobil och dator",
-  description: "Service du kan lita på. Snabba reparationer till fasta priser.",
+  title: "TechCare — iPhone reparation i Stockholm",
+  description:
+    "Service du kan lita på. Snabba iPhone-reparationer till fasta priser på Östgötagatan 29B, Stockholm.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
