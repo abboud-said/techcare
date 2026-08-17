@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { company } from "@/data/company";
 
 export default function Footer() {
@@ -5,8 +6,14 @@ export default function Footer() {
     <footer className="mt-auto border-t border-gray-200 bg-white">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-3">
         <div>
-          <span className="text-lg font-bold text-gray-900">{company.name}</span>
-          <p className="mt-2 max-w-xs text-sm text-gray-600">
+          <Image
+            src="/logo.png"
+            alt={`${company.name} — dator & mobil service`}
+            width={1200}
+            height={301}
+            className="h-10 w-auto"
+          />
+          <p className="mt-3 max-w-xs text-sm text-gray-600">
             Service du kan lita på — reparationer av mobiler och datorer med
             snabb leverans och tydliga priser.
           </p>
