@@ -1,6 +1,9 @@
 export const company = {
   name: "TechCare",
   legalName: "TechCare AB",
+  // TODO: change if the live domain ends up being something else.
+  siteUrl: "https://techcare.se",
+  tagline: "Dator & Mobil Service",
   phoneDisplay: "076-063 61 63",
   phoneHref: "tel:+46760636163",
   email: "info@techcare.se",

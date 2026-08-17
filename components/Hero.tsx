@@ -21,9 +21,12 @@ export default function Hero() {
         </svg>
 
         <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-          iPhone service prislista
+          iPhone reparation i Stockholm
         </h1>
-        <p className="mt-3 text-gray-600">Du kan se reparationspriser nedan.</p>
+        <p className="mt-3 text-gray-600">
+          Skärmbyte, batteribyte och laddport till fasta priser — oftast klart
+          samma dag. Se hela prislistan nedan.
+        </p>
         <p className="mt-1 text-gray-600">
           Om du behöver hjälp är du välkommen att kontakta oss på{" "}
           <a href={company.phoneHref} className="font-semibold text-[var(--brand)]">
