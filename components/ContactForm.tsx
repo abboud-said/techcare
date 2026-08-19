@@ -129,107 +129,107 @@ export default function ContactForm() {
         <div>
           <h2 className="text-2xl font-bold text-gray-900">Behöver du hjälp?</h2>
 
-          <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-4">
-            <div>
-              <label htmlFor="model" className="block text-sm font-medium text-gray-700">
-                iPhone-modell
-              </label>
-              <select
-                id="model"
-                value={values.model}
-                onChange={(e) => updateField("model", e.target.value)}
-                className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
-              >
-                <option value="">Välj modell</option>
-                {allModelNames.map((name) => (
-                  <option key={name} value={name}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-              {errors.model && <p className="mt-1 text-xs text-red-600">{errors.model}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-700">
-                Namn
-              </label>
-              <input
-                id="name"
-                type="text"
-                value={values.name}
-                onChange={(e) => updateField("name", e.target.value)}
-                className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
-              />
-              {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-                E-post
-              </label>
-              <input
-                id="email"
-                type="email"
-                value={values.email}
-                onChange={(e) => updateField("email", e.target.value)}
-                className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
-              />
-              {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
-            </div>
-
-            <div>
-              <label htmlFor="phone" className="block text-sm font-medium text-gray-700">
-                Telefon (valfritt)
-              </label>
-              <input
-                id="phone"
-                type="tel"
-                value={values.phone}
-                onChange={(e) => updateField("phone", e.target.value)}
-                className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium text-gray-700">
-                Meddelande
-              </label>
-              <textarea
-                id="message"
-                rows={4}
-                value={values.message}
-                onChange={(e) => updateField("message", e.target.value)}
-                className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
-              />
-              {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
-            </div>
-
-            {status === "error" && (
-              <p
-                role="alert"
-                className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
-              >
-                Meddelandet kunde inte skickas. Ring oss på{" "}
-                <a href={company.phoneHref} className="font-semibold underline">
-                  {company.phoneDisplay}
-                </a>{" "}
-                eller mejla{" "}
-                <a href={`mailto:${company.email}`} className="font-semibold underline">
-                  {company.email}
-                </a>
-                .
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="mt-2 rounded-md bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-60"
+        <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-4">
+          <div>
+            <label htmlFor="model" className="block text-sm font-medium text-gray-700">
+              iPhone-modell
+            </label>
+            <select
+              id="model"
+              value={values.model}
+              onChange={(e) => updateField("model", e.target.value)}
+              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
             >
-              {status === "sending" ? "Skickar…" : "Skicka"}
-            </button>
-          </form>
+              <option value="">Välj modell</option>
+              {allModelNames.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+            {errors.model && <p className="mt-1 text-xs text-red-600">{errors.model}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+              Namn
+            </label>
+            <input
+              id="name"
+              type="text"
+              value={values.name}
+              onChange={(e) => updateField("name", e.target.value)}
+              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+            />
+            {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+              E-post
+            </label>
+            <input
+              id="email"
+              type="email"
+              value={values.email}
+              onChange={(e) => updateField("email", e.target.value)}
+              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+            />
+            {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="phone" className="block text-sm font-medium text-gray-700">
+              Telefon (valfritt)
+            </label>
+            <input
+              id="phone"
+              type="tel"
+              value={values.phone}
+              onChange={(e) => updateField("phone", e.target.value)}
+              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="message" className="block text-sm font-medium text-gray-700">
+              Meddelande
+            </label>
+            <textarea
+              id="message"
+              rows={4}
+              value={values.message}
+              onChange={(e) => updateField("message", e.target.value)}
+              className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
+            />
+            {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
+          </div>
+
+          {status === "error" && (
+            <p
+              role="alert"
+              className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            >
+              Meddelandet kunde inte skickas. Ring oss på{" "}
+              <a href={company.phoneHref} className="font-semibold underline">
+                {company.phoneDisplay}
+              </a>{" "}
+              eller mejla{" "}
+              <a href={`mailto:${company.email}`} className="font-semibold underline">
+                {company.email}
+              </a>
+              .
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="mt-2 rounded-md bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-dark)] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {status === "sending" ? "Skickar…" : "Skicka"}
+          </button>
+        </form>
         </div>
       </div>
     </section>
