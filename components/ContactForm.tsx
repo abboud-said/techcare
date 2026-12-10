@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useEffect, useRef, useState, FormEvent } from "react";
 import { iphoneSeries } from "@/data/iphoneModels";
 import { company } from "@/data/company";
 
@@ -31,6 +31,17 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<Partial<FormValues>>({});
   const [status, setStatus] = useState<Status>("idle");
 
+  // Spam protection, checked on the server (app/api/kontakt/route.ts).
+  // `extra` belongs to a field that no person sees, so it stays empty.
+  // `openedAt` lets the form send how long it was open: a script fills it in
+  // at once, a person does not.
+  const [extra, setExtra] = useState("");
+  const openedAt = useRef<number | null>(null);
+
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
+
   function updateField(field: keyof FormValues, value: string) {
     setValues((prev) => ({ ...prev, [field]: value }));
   }
@@ -59,13 +70,16 @@ export default function ContactForm() {
 
     setStatus("sending");
 
+    const elapsedMs = openedAt.current === null ? 0 : Date.now() - openedAt.current;
+
     // Only a confirmed 2xx counts as sent. Every other outcome has to show
     // an error, so nobody is told a message went through when it did not.
+    // That holds for a message the spam checks refuse too.
     try {
       const response = await fetch("/api/kontakt", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, extra, elapsedMs }),
       });
 
       if (!response.ok) {
@@ -203,6 +217,22 @@ export default function ContactForm() {
               className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm"
             />
             {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
+          </div>
+
+          {/* Spam trap. It is off screen, out of the tab order and hidden
+              from screen readers, so a person leaves it empty. The server
+              refuses a message where it is filled in. */}
+          <div aria-hidden="true" className="sr-only">
+            <label htmlFor="kontakt-extra">Lämna det här fältet tomt</label>
+            <input
+              id="kontakt-extra"
+              name="extra"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={extra}
+              onChange={(e) => setExtra(e.target.value)}
+            />
           </div>
 
           {status === "error" && (
