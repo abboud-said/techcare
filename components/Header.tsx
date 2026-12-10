@@ -63,7 +63,7 @@ export default function Header() {
                         {category.items.map((item) => (
                           <Link
                             key={item}
-                            href="/reparationer/apple-service/iphone"
+                            href={item === "iPhone" ? "/#iphone-17-serien" : "/#kontakt"}
                             className="text-sm text-gray-600 hover:text-[var(--brand)]"
                           >
                             {item}
