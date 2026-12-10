@@ -26,7 +26,7 @@ const emptyValues: FormValues = {
   message: "",
 };
 
-export default function ContactForm() {
+export default function ContactForm({ formEnabled }: { formEnabled: boolean }) {
   const [values, setValues] = useState<FormValues>(emptyValues);
   const [errors, setErrors] = useState<Partial<FormValues>>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -143,6 +143,24 @@ export default function ContactForm() {
         <div>
           <h2 className="text-2xl font-bold text-gray-900">Behöver du hjälp?</h2>
 
+        {!formEnabled && (
+          <p className="mt-4 text-sm text-gray-600">
+            Ring oss på{" "}
+            <a href={company.phoneHref} className="font-semibold text-[var(--brand)]">
+              {company.phoneDisplay}
+            </a>{" "}
+            eller mejla{" "}
+            <a
+              href={`mailto:${company.email}`}
+              className="font-semibold text-[var(--brand)]"
+            >
+              {company.email}
+            </a>
+            . Berätta vilken iPhone-modell du har och vad som är fel.
+          </p>
+        )}
+
+        {formEnabled && (
         <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-4">
           <div>
             <label htmlFor="model" className="block text-sm font-medium text-gray-700">
@@ -260,6 +278,7 @@ export default function ContactForm() {
             {status === "sending" ? "Skickar…" : "Skicka"}
           </button>
         </form>
+        )}
         </div>
       </div>
     </section>

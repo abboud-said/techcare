@@ -6,6 +6,14 @@ import ContactForm from "@/components/ContactForm";
 import { iphoneSeries } from "@/data/iphoneModels";
 
 export default function Home() {
+  // The form is shown only when the host can send its mail. Without the two
+  // settings every send would end in an error, so the visitor gets the phone
+  // number and the mail address instead. Read at build time: after setting
+  // them, deploy again.
+  const formEnabled = Boolean(
+    process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL
+  );
+
   return (
     <main id="top" className="flex flex-1 flex-col">
       <Hero />
@@ -28,7 +36,7 @@ export default function Home() {
       </div>
       <QualityTiers />
       <TrustSection />
-      <ContactForm />
+      <ContactForm formEnabled={formEnabled} />
     </main>
   );
 }
